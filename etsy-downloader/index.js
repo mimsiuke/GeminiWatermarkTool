@@ -273,8 +273,22 @@ async function getListingImageUrls(page, listingUrl) {
 
   console.log('\n=== Etsy Draft Image Downloader ===\n');
 
+  // Try to find a system Chrome/Chromium if puppeteer's own binary is missing
+  const SYSTEM_CHROME_PATHS = [
+    '/opt/pw-browsers/chromium-1194/chrome-linux/chrome',
+    '/opt/pw-browsers/chromium/chrome-linux/chrome',
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+  ];
+  const executablePath = SYSTEM_CHROME_PATHS.find(p => {
+    try { require('fs').accessSync(p, require('fs').constants.X_OK); return true; } catch { return false; }
+  });
+
   const browser = await puppeteer.launch({
     headless: 'new',
+    executablePath,   // undefined = use puppeteer's bundled Chrome if available
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
   });
 
