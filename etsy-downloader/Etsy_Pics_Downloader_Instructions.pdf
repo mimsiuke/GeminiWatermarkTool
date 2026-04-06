@@ -1,0 +1,127 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 5304 >>
+stream
+0.945 0.392 0.118 rg BT /F2 20 Tf 60 782 Td (Etsy Draft Image Downloader) Tj ET
+0.945 0.392 0.118 RG 1.5 w 60 760 m 535 760 l S
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 746 Td (A Node.js tool that logs into your Etsy shop, downloads the 1st and 2nd) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 732 Td (images from every draft listing, converts them to JPG, and zips them.) Tj ET
+0.2 0.2 0.2 rg BT /F2 14 Tf 60 706 Td (Requirements) Tj ET
+0.7 0.7 0.7 RG 0.5 w 60 702 m 535 702 l S
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 688 Td (? Node.js v18 or newer) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 674 Td (? npm v9 or newer) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 660 Td (? An active Etsy seller account with draft listings) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 646 Td (? \(Optional\) OpenAI API key ? only used as fallback for rare image formats) Tj ET
+0.2 0.2 0.2 rg BT /F2 14 Tf 60 620 Td (1 · Install dependencies) Tj ET
+0.7 0.7 0.7 RG 0.5 w 60 616 m 535 616 l S
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 602 Td (Open a terminal, go to the etsy-downloader folder and run:) Tj ET
+0.957 0.957 0.957 rg 56 585 483 14 re f
+0 g
+0 0 0 rg BT /F3 9 Tf 60 588 Td (  cd etsy-downloader) Tj ET
+0.957 0.957 0.957 rg 56 571 483 14 re f
+0 g
+0 0 0 rg BT /F3 9 Tf 60 574 Td (  npm install) Tj ET
+0.957 0.957 0.957 rg 56 557 483 14 re f
+0 g
+0 0 0 rg BT /F3 9 Tf 60 560 Td (  npx puppeteer browsers install chrome) Tj ET
+0.2 0.2 0.2 rg BT /F2 14 Tf 60 534 Td (2 · Create your .env file) Tj ET
+0.7 0.7 0.7 RG 0.5 w 60 530 m 535 530 l S
+0.957 0.957 0.957 rg 56 513 483 14 re f
+0 g
+0 0 0 rg BT /F3 9 Tf 60 516 Td (  cp .env.example .env) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 502 Td (Open .env in a text editor and fill in:) Tj ET
+0.957 0.957 0.957 rg 56 485 483 14 re f
+0 g
+0 0 0 rg BT /F3 9 Tf 60 488 Td (  ETSY_EMAIL=you@example.com) Tj ET
+0.957 0.957 0.957 rg 56 471 483 14 re f
+0 g
+0 0 0 rg BT /F3 9 Tf 60 474 Td (  ETSY_PASSWORD=yourpassword) Tj ET
+0.957 0.957 0.957 rg 56 457 483 14 re f
+0 g
+0 0 0 rg BT /F3 9 Tf 60 460 Td (  OPENAI_API_KEY=sk-...          # optional) Tj ET
+0.957 0.957 0.957 rg 56 443 483 14 re f
+0 g
+0 0 0 rg BT /F3 9 Tf 60 446 Td (  OUTPUT_DIR=./output             # optional) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 432 Td (Note: .env is in .gitignore and will never be committed.) Tj ET
+0.2 0.2 0.2 rg BT /F2 14 Tf 60 406 Td (3 · Run) Tj ET
+0.7 0.7 0.7 RG 0.5 w 60 402 m 535 402 l S
+0.957 0.957 0.957 rg 56 385 483 14 re f
+0 g
+0 0 0 rg BT /F3 9 Tf 60 388 Td (  node index.js) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 374 Td (The script logs in, scrapes drafts, downloads img1 & img2 per listing,) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 360 Td (converts everything to JPG, and saves a zip to ./output/) Tj ET
+0.2 0.2 0.2 rg BT /F2 14 Tf 60 334 Td (How it works) Tj ET
+0.7 0.7 0.7 RG 0.5 w 60 330 m 535 330 l S
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 316 Td (Login      ? Puppeteer controls headless Chrome to log in to Etsy) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 302 Td (Scrape     ? Navigates to your draft listings and collects all URLs) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 288 Td (Download   ? Fetches image 1 and 2 for each draft \(full resolution\)) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 274 Td (Convert    ? sharp converts every image to JPG at 92% quality) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 260 Td (Fallback   ? If sharp fails, GPT-4o re-encodes the image as JPEG) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 246 Td (Zip        ? All JPGs are packed into one timestamped .zip file) Tj ET
+0.2 0.2 0.2 rg BT /F2 14 Tf 60 220 Td (Output) Tj ET
+0.7 0.7 0.7 RG 0.5 w 60 216 m 535 216 l S
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 202 Td (Files in output/:) Tj ET
+0.957 0.957 0.957 rg 56 185 483 14 re f
+0 g
+0 0 0 rg BT /F3 9 Tf 60 188 Td (  listing-001_img1.jpg) Tj ET
+0.957 0.957 0.957 rg 56 171 483 14 re f
+0 g
+0 0 0 rg BT /F3 9 Tf 60 174 Td (  listing-001_img2.jpg) Tj ET
+0.957 0.957 0.957 rg 56 157 483 14 re f
+0 g
+0 0 0 rg BT /F3 9 Tf 60 160 Td (  listing-002_img1.jpg  ...) Tj ET
+0.957 0.957 0.957 rg 56 143 483 14 re f
+0 g
+0 0 0 rg BT /F3 9 Tf 60 146 Td (  etsy-drafts-<timestamp>.zip) Tj ET
+0.2 0.2 0.2 rg BT /F2 14 Tf 60 120 Td (Troubleshooting) Tj ET
+0.7 0.7 0.7 RG 0.5 w 60 116 m 535 116 l S
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 102 Td (Login fails / CAPTCHA: set headless:false in index.js to see the browser) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 88 Td (No listings found: check etsy.com/your/shops/me/tools/listings?state=draft) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 782 Td (sharp fails to install: run  npm rebuild sharp) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 768 Td (OpenAI fallback fails: check your OPENAI_API_KEY has GPT-4o access) Tj ET
+0.2 0.2 0.2 rg BT /F2 14 Tf 60 742 Td (Files) Tj ET
+0.7 0.7 0.7 RG 0.5 w 60 738 m 535 738 l S
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 724 Td (index.js         ? Main script \(run this\)) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 710 Td (package.json     ? Node.js dependencies) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 696 Td (.env.example     ? Credential template) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 682 Td (.env             ? Your credentials \(create from .env.example\)) Tj ET
+0.133 0.133 0.133 rg BT /F1 10 Tf 60 668 Td (.gitignore       ? Keeps secrets & output out of git) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 8 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources 5 0 R >>
+endobj
+7 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+8 0 obj
+<< /Type /Catalog /Pages 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000106 00000 n 
+0000000208 00000 n 
+0000000303 00000 n 
+0000005659 00000 n 
+0000005722 00000 n 
+0000005826 00000 n 
+0000005883 00000 n 
+trailer
+<< /Size 9 /Root 8 0 R >>
+startxref
+5932
+%%EOF

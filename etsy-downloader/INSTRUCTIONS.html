@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Etsy Draft Image Downloader – Setup &amp; Usage</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; color: #222; line-height: 1.6; }
+  h1 { color: #F1641E; border-bottom: 2px solid #F1641E; padding-bottom: 8px; }
+  h2 { color: #333; margin-top: 32px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  h3 { color: #555; }
+  code { background: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 0.9em; }
+  pre { background: #f4f4f4; border-left: 4px solid #F1641E; padding: 14px 18px; border-radius: 4px; overflow-x: auto; font-family: monospace; font-size: 0.88em; line-height: 1.5; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  th { background: #F1641E; color: #fff; text-align: left; padding: 10px 12px; }
+  td { padding: 9px 12px; border-bottom: 1px solid #ddd; }
+  tr:nth-child(even) td { background: #fafafa; }
+  .note { background: #fff8e1; border-left: 4px solid #ffc107; padding: 10px 14px; border-radius: 4px; margin: 12px 0; }
+  .step { font-size: 1.05em; font-weight: bold; color: #F1641E; }
+  ul li { margin: 4px 0; }
+</style>
+</head>
+<body>
+
+<h1>Etsy Draft Image Downloader</h1>
+<p>A Node.js tool that logs into your Etsy shop, downloads the 1st and 2nd images
+from every draft listing, converts them to JPG, and saves them in a single zip file.</p>
+
+<h2>Requirements</h2>
+<ul>
+  <li><strong>Node.js</strong> v18 or newer — <code>node --version</code></li>
+  <li><strong>npm</strong> v9 or newer — <code>npm --version</code></li>
+  <li>An active Etsy seller account with draft listings</li>
+  <li>(Optional) An OpenAI API key — only used if a file format cannot be converted locally</li>
+</ul>
+
+<h2>1 · Install dependencies</h2>
+<p>Open a terminal, navigate to the <code>etsy-downloader</code> folder, and run:</p>
+<pre>cd etsy-downloader
+npm install
+npx puppeteer browsers install chrome</pre>
+<p>The last command downloads the headless Chrome browser used for logging in.</p>
+
+<h2>2 · Create your <code>.env</code> file</h2>
+<p>Copy the example file and fill in your real credentials:</p>
+<pre>cp .env.example .env</pre>
+<p>Open <code>.env</code> in any text editor and set the values:</p>
+<pre>ETSY_EMAIL=you@example.com
+ETSY_PASSWORD=yourpassword
+
+# Only needed when sharp can't convert an image (rare)
+OPENAI_API_KEY=sk-...
+
+# Folder where the zip file will be saved (default: ./output)
+OUTPUT_DIR=./output</pre>
+<div class="note">
+  <strong>Security:</strong> The <code>.env</code> file is listed in <code>.gitignore</code> and will
+  never be committed to the repository. Keep it only on your machine.
+</div>
+
+<h2>3 · Run the tool</h2>
+<pre>node index.js</pre>
+<p>The tool will print its progress step by step:</p>
+<pre>=== Etsy Draft Image Downloader ===
+
+Navigating to Etsy login…
+Logged in successfully.
+Fetching draft listings…
+Found 5 draft listing(s).
+
+[1/5] listing-001: https://www.etsy.com/your/shops/…
+  Downloading img1: https://i.etsystatic.com/…
+  Converting to JPG → listing-001_img1.jpg
+  ✓ Saved listing-001_img1.jpg
+  Downloading img2: …
+  …
+
+Downloaded: 10 image(s), Failed: 0
+
+Creating zip archive…
+
+=== Done! ===
+Zip saved to: /path/to/etsy-downloader/output/etsy-drafts-1712345678901.zip</pre>
+
+<h2>How it works</h2>
+<table>
+  <tr><th>Step</th><th>What happens</th></tr>
+  <tr><td>Login</td><td>Puppeteer opens a headless Chrome window and fills in your email and password on etsy.com/signin</td></tr>
+  <tr><td>Scrape drafts</td><td>Navigates to your shop manager draft listings page and collects all listing URLs</td></tr>
+  <tr><td>Download images</td><td>Visits each listing, finds image 1 and image 2, and downloads the full-resolution version</td></tr>
+  <tr><td>Convert to JPG</td><td>Uses <strong>sharp</strong> (local, fast, no API call) to convert every image to JPG at 92% quality</td></tr>
+  <tr><td>Fallback conversion</td><td>If sharp cannot handle a file (e.g. rare AVIF format), the image is sent to <strong>GPT-4o</strong> via the OpenAI API and returned as JPEG</td></tr>
+  <tr><td>Zip</td><td>All converted JPGs are packed into a single timestamped zip file in <code>./output/</code></td></tr>
+</table>
+
+<h2>Output</h2>
+<p>All files land in the <code>output/</code> folder:</p>
+<pre>output/
+├── images/                          ← temporary, auto-cleaned
+└── etsy-drafts-1712345678901.zip    ← your final zip file</pre>
+<p>File names inside the zip follow the pattern:</p>
+<pre>listing-001_img1.jpg
+listing-001_img2.jpg
+listing-002_img1.jpg
+…</pre>
+
+<h2>Troubleshooting</h2>
+<table>
+  <tr><th>Problem</th><th>Fix</th></tr>
+  <tr><td>Login fails / CAPTCHA</td><td>Run with <code>headless: false</code> in <code>index.js</code> (line with <code>headless: 'new'</code>) to see the browser and solve the CAPTCHA manually once</td></tr>
+  <tr><td>No listings found</td><td>Make sure your shop actually has drafts. Check the URL: <code>etsy.com/your/shops/me/tools/listings?state=draft</code></td></tr>
+  <tr><td>sharp install fails</td><td>Run <code>npm rebuild sharp</code> or install build tools: <code>sudo apt install build-essential</code> on Linux</td></tr>
+  <tr><td>OpenAI fallback fails</td><td>Verify your <code>OPENAI_API_KEY</code> is valid and has GPT-4o access</td></tr>
+</table>
+
+<h2>Files in this folder</h2>
+<table>
+  <tr><th>File</th><th>Purpose</th></tr>
+  <tr><td><code>index.js</code></td><td>Main script — run this</td></tr>
+  <tr><td><code>package.json</code></td><td>Node.js project definition &amp; dependencies</td></tr>
+  <tr><td><code>.env.example</code></td><td>Template for your credentials</td></tr>
+  <tr><td><code>.env</code></td><td>Your actual credentials (create from .env.example, never commit)</td></tr>
+  <tr><td><code>.gitignore</code></td><td>Keeps .env and output/ out of git</td></tr>
+</table>
+
+</body>
+</html>
